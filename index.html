@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ビューティーワールド大阪 Meta広告配信提案書</title>
+<style>
+  :root{
+    --main:#0f766e;      /* 青緑系：前回ブースカラーを踏襲 */
+    --main-dark:#0b5a54;
+    --accent:#f59e0b;
+    --bg:#f7faf9;
+    --card:#ffffff;
+    --text:#1f2d2b;
+    --sub:#5b6b68;
+    --border:#dbe6e4;
+    --phase1:#99d8ce;
+    --phase2:#4fb3a3;
+    --phase3:#0f766e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  .page{
+    max-width:920px;
+    margin:0 auto;
+    padding:48px 32px 80px;
+  }
+  header.title-block{
+    border-bottom:4px solid var(--main);
+    padding-bottom:24px;
+    margin-bottom:32px;
+  }
+  .kicker{
+    color:var(--main);
+    font-weight:700;
+    letter-spacing:.08em;
+    font-size:13px;
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:28px;
+    margin:0 0 12px;
+    color:var(--main-dark);
+  }
+  .meta-row{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    font-size:13px;
+    color:var(--sub);
+    margin-top:16px;
+  }
+  section{
+    margin-bottom:40px;
+  }
+  h2{
+    font-size:18px;
+    color:var(--main-dark);
+    border-left:6px solid var(--main);
+    padding-left:12px;
+    margin-bottom:16px;
+  }
+  h3{
+    font-size:15px;
+    color:var(--main-dark);
+    margin:20px 0 8px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:24px;
+  }
+  .summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:16px;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px;
+    text-align:center;
+  }
+  .stat .num{
+    font-size:22px;
+    font-weight:700;
+    color:var(--main-dark);
+  }
+  .stat .label{
+    font-size:12px;
+    color:var(--sub);
+    margin-top:4px;
+  }
+  .note-box{
+    background:#fff7ed;
+    border:1px solid #fbd9a5;
+    border-radius:8px;
+    padding:14px 18px;
+    font-size:13.5px;
+    color:#7c5a12;
+    margin-top:16px;
+  }
+  .note-box b{color:#92400e;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    margin-top:12px;
+  }
+  th,td{
+    border:1px solid var(--border);
+    padding:10px 12px;
+    text-align:left;
+  }
+  th{
+    background:#eef6f4;
+    color:var(--main-dark);
+    font-weight:700;
+  }
+  td.num, th.num{text-align:right;}
+  .overview-table td:first-child{
+    width:160px;
+    color:var(--sub);
+    background:#fafcfb;
+    font-weight:600;
+  }
+  /* タイムライン */
+  .timeline{
+    margin-top:20px;
+  }
+  .timeline-bar{
+    display:flex;
+    width:100%;
+    height:56px;
+    border-radius:8px;
+    overflow:hidden;
+    font-size:12.5px;
+    color:#fff;
+    font-weight:700;
+  }
+  .seg{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:4px;
+    text-align:center;
+  }
+  .seg.p1{background:var(--phase1); flex:8; color:#0b3a34;}
+  .seg.p2{background:var(--phase2); flex:6;}
+  .seg.p3{background:var(--phase3); flex:3;}
+  .seg small{font-weight:400; font-size:11px; display:block; margin-top:2px;}
+  .timeline-dates{
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    color:var(--sub);
+    margin-top:6px;
+  }
+  .phase-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:20px;
+  }
+  .phase-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px;
+    background:var(--card);
+  }
+  .phase-card .dot{
+    display:inline-block;
+    width:10px;height:10px;
+    border-radius:50%;
+    margin-right:6px;
+  }
+  .p1dot{background:var(--phase1);}
+  .p2dot{background:var(--phase2);}
+  .p3dot{background:var(--phase3);}
+  .phase-card h4{
+    margin:6px 0 4px;
+    font-size:14px;
+    color:var(--main-dark);
+  }
+  .phase-card .budget{
+    font-size:20px;
+    font-weight:700;
+    color:var(--main-dark);
+    margin:6px 0;
+  }
+  .phase-card ul{
+    padding-left:18px;
+    margin:8px 0 0;
+    font-size:12.5px;
+    color:var(--sub);
+  }
+  .deadline-box{
+    background:linear-gradient(135deg,var(--main),var(--main-dark));
+    color:#fff;
+    border-radius:12px;
+    padding:28px 28px;
+    margin-top:20px;
+  }
+  .deadline-box h3{
+    color:#fff;
+    margin:0 0 10px;
+    font-size:16px;
+  }
+  .deadline-date{
+    font-size:30px;
+    font-weight:800;
+    margin:6px 0 12px;
+  }
+  .deadline-box ul{
+    margin:0;
+    padding-left:18px;
+    font-size:13.5px;
+  }
+  .deadline-box li{margin-bottom:6px;}
+  .area-tags{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    background:#eef6f4;
+    color:var(--main-dark);
+    border:1px solid var(--main);
+    border-radius:999px;
+    padding:6px 16px;
+    font-size:13px;
+    font-weight:700;
+  }
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+    color:var(--sub);
+    text-align:center;
+  }
+  @media(max-width:640px){
+    .summary-grid{grid-template-columns:repeat(2,1fr);}
+    .phase-cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="title-block">
+    <div class="kicker">エステティック通信 ご提案資料</div>
+    <h1>ビューティーワールド大阪2026 Meta広告 配信プラン</h1>
+    <div class="meta-row">
+      <span>株式会社ハイサイド 御中</span>
+      <span>作成日：2026年8月18日／株式会社新東通信 エステティック通信チーム 成瀬</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. ビューティーワールド東京 施策振り返り</h2>
+    <div class="summary-grid">
+      <div class="stat"><div class="num">¥100,000</div><div class="label">Meta広告予算</div></div>
+      <div class="stat"><div class="num">2.4%</div><div class="label">CTR（業界平均1.78%超）</div></div>
+      <div class="stat"><div class="num">2,153</div><div class="label">Metaクリック数</div></div>
+      <div class="stat"><div class="num">6日間</div><div class="label">実質配信期間</div></div>
+    </div>
+    <div class="note-box">
+      <b>最大の反省点：</b>配信スケジュールの事前共有が遅れ、実質の運用期間が最終6日間に短縮。CTR自体は好調だったため、<b>配信期間を十分に確保できれば来場・予約獲得数はさらに伸ばせる</b>と判断。今回の大阪施策では、この反省を踏まえて<b>開催2週間前からの配信開始</b>を起点にスケジュールを設計しています。
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 大阪施策：配信概要</h2>
+    <div class="card">
+      <table class="overview-table">
+        <tr><td>対象イベント</td><td>ビューティーワールド大阪2026（2026年10月19日(月)〜21日(水)）</td></tr>
+        <tr><td>配信目的</td><td>LP（体験デモ予約ページ）への遷移 → ハンドデモ体験予約の獲得</td></tr>
+        <tr><td>配信媒体</td><td>Meta広告（Instagram／Facebook フィード・ストーリーズ）</td></tr>
+        <tr><td>総予算</td><td>¥50,000（税別）</td></tr>
+        <tr><td>配信エリア</td><td>大阪府・兵庫県（東京施策の打ち合わせで合意済みの絞り込み方針を踏襲）</td></tr>
+        <tr><td>配信期間</td><td>2026年10月5日(月) 〜 10月19日(月・開催初日)　計15日間<br><span style="font-size:12px;color:var(--sub);">※会期中（10/20・21）は新規予約対応キャパシティの都合により配信停止</span></td></tr>
+        <tr><td>クリエイティブ</td><td>前回ブースカラー（青緑系）に統一。「東京で話題のブースが大阪にも出展」を訴求軸に</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. エリア・ターゲティング設定</h2>
+    <div class="card">
+      <p style="margin-top:0;font-size:13.5px;color:var(--sub);">Meta広告のオーディエンス設定は「地域」×「興味関心」の掛け合わせで大阪来場者に絞り込みます。</p>
+      <div class="area-tags">
+        <span class="tag">📍 大阪府（全域）</span>
+        <span class="tag">📍 兵庫県（阪神間中心）</span>
+        <span class="tag">🎯 美容・エステ関心層</span>
+        <span class="tag">🎯 サロン経営者・美容従事者</span>
+        <span class="tag">🔁 LP訪問者リターゲティング</span>
+      </div>
+      <div class="note-box" style="margin-top:16px;">
+        東京施策時のPA（Potential Audience）分析で大阪比率が高いことが確認済みのため、今回はエリアを大阪・兵庫に絞ることで、限られた予算5万円でも配信効率（インプレッション単価）を東京時より高められる見込みです。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 配信スケジュール（3フェーズ設計）</h2>
+    <div class="note-box">
+      <b>会期中の新規予約は受けない前提で設計：</b>1日あたりの体験デモ対応キャパシティに限りがあるため、予約獲得は<b>前日（10/18）までに集中</b>させ、初日（10/19）は「本日の空き枠のみ」に限定した告知にとどめます。<b>2日目・3日目（10/20・21）は配信を停止</b>し、対応不能な予約流入を防ぎます。
+    </div>
+
+    <h3>制作〜配信 全体フロー（LPから逆算）</h3>
+    <div class="phase-cards" style="grid-template-columns:repeat(3,1fr);">
+      <div class="phase-card">
+        <div><span class="dot p1dot"></span><b>STEP1</b></div>
+        <h4>LP納品</h4>
+        <div>〜9/25(金)</div>
+        <ul>
+          <li>ハイサイド様よりLP完成データをご納品</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div><span class="dot p2dot"></span><b>STEP2</b></div>
+        <h4>Meta広告クリエイティブ制作（1週間）</h4>
+        <div>9/28(月)〜10/2(金)</div>
+        <ul>
+          <li>LPのデザイン・訴求内容から逆算してバナー／動画クリエイティブを制作</li>
+          <li>フェーズごとに訴求を切り替えるため複数パターンを用意</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div><span class="dot p3dot"></span><b>STEP3</b></div>
+        <h4>入稿・審査 → 配信開始</h4>
+        <div>10/3(土)〜10/4(日) 審査／10/5(月) 配信開始</div>
+        <ul>
+          <li>Meta広告の入稿審査期間（土日）を確保した上で月曜開始</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-bar">
+        <div class="seg p1">フェーズ1<small>認知拡大期</small></div>
+        <div class="seg p2">フェーズ2<small>予約獲得強化期</small></div>
+        <div class="seg p3">フェーズ3<small>初日ラストコール</small></div>
+      </div>
+      <div class="timeline-dates">
+        <span>10/5(月) 配信開始</span>
+        <span>10/12(月)</span>
+        <span>10/19(月) 開催初日で終了</span>
+      </div>
+    </div>
+
+    <div class="phase-cards">
+      <div class="phase-card">
+        <div><span class="dot p1dot"></span><b>フェーズ1</b></div>
+        <h4>認知拡大期（7日間）</h4>
+        <div>10/5(月)〜10/11(日)</div>
+        <div class="budget">¥15,000</div>
+        <ul>
+          <li>低頻度で広くリーチし、ブランド・展示会出展の想起を形成</li>
+          <li>10月号記事公開との連動を意識したタイミング</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div><span class="dot p2dot"></span><b>フェーズ2</b></div>
+        <h4>予約獲得強化期（7日間）</h4>
+        <div>10/12(月)〜10/18(日)</div>
+        <div class="budget">¥25,000</div>
+        <ul>
+          <li>配信頻度を最大化し、LPでの体験予約完了を最優先KPIに設定</li>
+          <li>「会期前に予約すれば確実に体験可能」を訴求軸に転換</li>
+          <li>フェーズ1のLP訪問者にリターゲティング配信</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div><span class="dot p3dot"></span><b>フェーズ3</b></div>
+        <h4>初日ラストコール（1日）</h4>
+        <div>10/19(月・開催初日)</div>
+        <div class="budget">¥10,000</div>
+        <ul>
+          <li>会場付近への位置ターゲティングで「本日限定・残り枠わずか」を訴求</li>
+          <li>初日終了時点で配信を停止し、2日目以降は予約受付なしを明確化</li>
+        </ul>
+      </div>
+    </div>
+
+    <table style="margin-top:24px;">
+      <tr>
+        <th>フェーズ</th><th>期間</th><th class="num">日数</th><th class="num">予算</th><th class="num">1日あたり目安</th>
+      </tr>
+      <tr>
+        <td>① 認知拡大期</td><td>10/5(月)〜10/11(日)</td><td class="num">7日</td><td class="num">¥15,000</td><td class="num">約¥2,143</td>
+      </tr>
+      <tr>
+        <td>② 予約獲得強化期</td><td>10/12(月)〜10/18(日)</td><td class="num">7日</td><td class="num">¥25,000</td><td class="num">約¥3,571</td>
+      </tr>
+      <tr>
+        <td>③ 初日ラストコール</td><td>10/19(月)</td><td class="num">1日</td><td class="num">¥10,000</td><td class="num">¥10,000</td>
+      </tr>
+      <tr style="font-weight:700;background:#eef6f4;">
+        <td>合計</td><td>10/5〜10/19</td><td class="num">15日</td><td class="num">¥50,000</td><td class="num">—</td>
+      </tr>
+      <tr>
+        <td colspan="5" style="color:var(--sub);font-weight:400;">10/20(火)・10/21(水)：配信停止（会期中の新規予約対応キャパシティ確保のため）</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>5. LP（体験デモ予約ページ）ご用意のお願い</h2>
+    <div class="deadline-box">
+      <h3>LP納品希望期限</h3>
+      <div class="deadline-date">2026年9月25日(金)まで</div>
+      <ul>
+        <li>配信開始日（10/5）から逆算し、LP納品後にMeta広告クリエイティブ制作1週間（9/28〜10/2）＋入稿審査（土日）を確保するための期限です。</li>
+        <li>東京施策では配信スケジュールの共有遅れが運用期間短縮の原因となったため、本施策では逆算して早めのご依頼としています。</li>
+        <li>可能であれば9月22日週を目安にラフ版をご共有いただけますと、事前の表示・遷移テストがスムーズです。</li>
+        <li>LPに必須の要素：ブランドカラー（青緑系）反映／ハンドデモ体験予約フォーム／出展ブース情報（会場・小間番号・開催日時）／成分訴求（トラネキサム酸・グルタチオン等、前回反響の高かったキーワード）</li>
+        <li><b>予約枠の締切表示：</b>「体験予約は10/19(月)分まで」等、会期2日目以降の予約は受け付けない旨をフォーム上で明示（対応キャパシティ超過を防ぐため）</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    株式会社新東通信　エステティック通信チーム　成瀬匡輝<br>
+    本資料は株式会社ハイサイド様向けのご提案資料です。転載・二次利用はご遠慮ください。
+  </footer>
+
+</div>
+</body>
+</html>
